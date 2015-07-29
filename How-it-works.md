@@ -1,6 +1,8 @@
 # What is Market Making?
 
-Market making is a trading strategy where the trader simultaneously places both buy and sell orders in an attempt to profit from the bid-ask spread.  Market makers stand ready to both buy and sell from other traders providing liquidity to the market. The strategy is appealing to traders because it doesn't require traders to take a directional view of the market - there's money to be made when the market goes up and when the market goes down. It's also heavily incentivized by exchanges looking for liquidity and volume - many exchange operators will pay you to make markets on their exchanges.
+Market making is a trading strategy where the trader simultaneously places both buy and sell orders in an attempt to profit from the bid-ask spread.  Market makers stand ready to both buy and sell from other traders, thus providing liquidity to the market. 
+
+The strategy is appealing to traders because it doesn't require traders to take a directional view of the market - there's money to be made when the market goes up and when the market goes down. It's also heavily incentivized by exchanges looking for liquidity and volume - many exchange operators will pay you to make markets on their exchanges.
 
 ## An example
 
@@ -35,6 +37,50 @@ The code is organized into 3 layers.
 
 Gateways are ideally stateless (some state may be needed in order to perform exchange-specific functionality) and are mostly translation layers between exchange APIs and the tribeca API.
 
+# How do I see what's going on?
+
 # How do I control tribeca's quotes?
 
+In the web UI, there is two rows of panels with cryptic looking names and editable textboxes. Those are the quoting parameters, the knobs which we can turn to affect how tribeca will trade.
+
+* `mode` - Sets the quoting mode
+
+  * `Join` - Sets our quote to be at the best bid and the best offered price, If the BBO is narrower than `width`, set our bid quote at `FV - width / 2` and ask quote at `FV + width / 2`.
+
+  * `Top` - Same as `Join`, but if the the code can better the best bid or offer by a penny and not violate `width`, set that as the quote so we will then be at the top of the market.
+
+  * `Mid` - Set our bid quote at `FV - width / 2` and ask quote at `FV + width / 2`
+
+  * `Inverse Join` - Set the quote at the BBO if the BBO is narrower than `width`, otherwise make the quote so wide that no one will trade with it.
+
+  * `Inverse Top` - Same as `Inverse Join` but make our orders jump to the very top of the order book.
+
+* `fv` - Sets the fair value calculation mode
+
+  * `BBO` - `FV = ([best bid price] + [best ask price])/2.0`
+
+  * `wBBO` - `FV = ([best bid price]*[best ask size] + [best ask price]*[best bid size])/([best ask size] + [best bid size])`
+
+* `apMode`
+
+* `width` - Minimum width of our quote in USD (ex. a value of .3 is 30 cents). With the exception for when `apr` is checked and the system is aggressively rebalancing positions after they get out of whack, `width` shall never be violated.
+
+* `size` - Maximum size of our quote in BTC (ex. a value of 1.5 is 1.5 bitcoins). With the exception for when `apr` is checked and the system is aggressively rebalancing positions after they get out of whack, `size` shall never be violated.
+
+* `tbp`
+
+* `pDiv`
+
+* `ewma?`
+
+* `apr?`
+
+* `trds`
+
+* `/sec`
+
 # How do I manage risk?
+
+# How can I test new trading strategies?
+
+Tribeca is packaged with a backtesting mode.
