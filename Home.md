@@ -82,13 +82,13 @@ In the web UI, there is two rows of panels with cryptic looking names and editab
 * `trds` - Often, only buying or selling many times in a short timeframe indicates that there is going to be a price swing. `trds` and `/sec` are highly related: If you do more than `trds` buy trades in `/sec` seconds, tribeca will stop sending more buy orders until either `/sec` seconds has passed, or you have sold enough at a higher cost to make all those buy orders profitable. The number of trades is reported by side in the UI; "BuyTS", "SellTS", and "TotTS". If "BuyTS" goes above `trds`, tribeca will stop sending buy orders, and the same for sells. For example, if `trds` is 2 and `/sec` is 1800 (half an hour):
 
 Time     | Side | Price | Size | BuyTS | SellTS | Notes
--------- |------|-------|------|-------|--------|
+-------- |------|------:|-----:|------:|-------:|------------------------------------------------:
 12:00:01 | Buy  | 10    | 1    | 1     | 0      |
 12:00:02 | Buy  | 10    | 0.5  | 1.5   | 0      | Partial fills of `size` get counted fractionally
 12:00:03 | Sell | 11    | 0.75 | 0.75  | 0      | Sell for more decrements the imabalance
 12:00:05 | Sell | 5     | 0.75 | 0.75  | 0      | Sell for less than the other buys doesn't help
 12:00:06 | Buy  | 10    | 0.5  | 1.75  | 0      | 
-12:00:07 | Buy  | 10    | 0.5  | 2.75  | 0      | Stop sending buy orders!
+12:00:07 | Buy  | 10    | 0.5  | 2.75  | 0      | Stop sending buy orders until 12:30:07!
 
 * `/sec` - see `trds`
 
