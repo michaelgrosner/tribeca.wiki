@@ -63,21 +63,34 @@ In the web UI, there is two rows of panels with cryptic looking names and editab
 
 * `apMode`
 
+  * `Off` - tribeca will not try to automatically manage positions.
+
+  * `EwmaBasic` - tribeca will use a 200 minute and 100 minute exponential weighted moving average calculation to buy up BTC when the 100 minute line crosses over the 200 minute line, and sell BTC when the reverse happens. The values of 100mins and 200mins are currently not exposed in the UI, but are represented in the code as `shortEwma` and `longEwma`.
+
 * `width` - Minimum width of our quote in USD (ex. a value of .3 is 30 cents). With the exception for when `apr` is checked and the system is aggressively rebalancing positions after they get out of whack, `width` shall never be violated.
 
 * `size` - Maximum size of our quote in BTC (ex. a value of 1.5 is 1.5 bitcoins). With the exception for when `apr` is checked and the system is aggressively rebalancing positions after they get out of whack, `size` shall never be violated.
 
-* `tbp`
+* `tbp` - Only used when `apMode` is `Off`. Sets a static "Target Base Position" for tribeca to stay near. In off auto-position mode, tribeca will still try to respect `pDiv` and not make your position fluctuate by more than that value. So if you have 10 BTC to trade, set `tbp = 3`, set `apMode = Off`, and `pDiv = 1`, your holding of BTC will never be less than 2 or greater than 4. 
 
-* `pDiv`
+* `pDiv` - If your "Target Base Position" diverges more from this value, tribeca will stop sending orders to stop too much directional trading. So if you have 10 BTC to trade, "Target Base Position" is reporting 5, and `pDiv` is set to 3, your holding of BTC will never be less than 2 or greater than 8.
 
-* `ewma?`
+* `ewma?` - Use a 100 minute EWMA smoothed line of the price to not send 
 
-* `apr?`
+* `apr?` - If you're in a state where tribeca has stopped sending orders because your position has diverged too far from Target Base Position, this setting will much more aggressively try to fix that discrepancy by placing orders much larger than `size` and at prices much more aggressive than `width` normally allows. It's a bit risky to use this setting.
 
-* `trds`
+* `trds` - Often, only buying or selling many times in a short timeframe indicates that there is going to be a price swing. `trds` and `/sec` are highly related: If you do more than `trds` buy trades in `/sec` seconds, tribeca will stop sending more buy orders until either `/sec` seconds has passed, or you have sold enough at a higher cost to make all those buy orders profitable. The number of trades is reported by side in the UI; "BuyTS", "SellTS", and "TotTS". If "BuyTS" goes above `trds`, tribeca will stop sending buy orders, and the same for sells. For example, if `trds` is 2 and `/sec` is 1800 (half an hour):
 
-* `/sec`
+Time     | Side | Price | Size | BuyTS | SellTS | Notes
+-------- |------|-------|------|-------|--------|
+12:00:01 | Buy  | 10    | 1    | 1     | 0      |
+12:00:02 | Buy  | 10    | 0.5  | 1.5   | 0      | Partial fills of `size` get counted fractionally
+12:00:03 | Sell | 11    | 0.75 | 0.75  | 0      | Sell for more decrements the imabalance
+12:00:05 | Sell | 5     | 0.75 | 0.75  | 0      | Sell for less than the other buys doesn't help
+12:00:06 | Buy  | 10    | 0.5  | 1.75  | 0      | 
+12:00:07 | Buy  | 10    | 0.5  | 2.75  | 0      | Stop sending buy orders!
+
+* `/sec` - see `trds`
 
 # How do I manage risk?
 
