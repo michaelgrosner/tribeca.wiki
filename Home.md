@@ -39,6 +39,30 @@ Gateways are ideally stateless (some state may be needed in order to perform exc
 
 # How do I see what's going on?
 
+Navigate to the Web UI as described in the install process. You should see a screen like:
+
+![](https://github.com/michaelgrosner/tribeca/blob/master/docs/tribeca_main.png)
+
+* Market Data and Quotes - this is perhaps the most important screen in the app. 
+
+  * The top row in blue with "q" is the quote that you generate via the Quoting Parameters supplied. If the text is grey, the generated quotes are not in the market, and green when they are. 
+
+  * "FV" is the fair value price calculated by tribeca as the starting point for the generated quote. 
+
+  * The "mkt" rows are the best bids and offers on the exchange you are connected to.
+
+* Trades - Trades done by your exchange account. "side" is the side which your order was sent as.
+
+* Market Trades - Trades done by all participants in the market. "ms" is the side that was the make side (provided liquidity). The columns starting with "q" are your quotes at the time of the trade, the columns starting with "m" are the best bid and offer information at the time of the trade.
+
+* Quoting Parameters - All of the parameters needed to generate a quote. See the section "How do I control tribeca's quotes?" for each field's description.
+
+* Positions - Shows holdings of each currency pair you are using.
+
+* Order List - Shows order statuses of each order sent to the exchange. 
+
+  * "Cxl" - clicking the red button will attempt to cancel the order.
+
 # How do I control tribeca's quotes?
 
 In the web UI, there is two rows of panels with cryptic looking names and editable textboxes. Those are the quoting parameters, the knobs which we can turn to affect how tribeca will trade.
