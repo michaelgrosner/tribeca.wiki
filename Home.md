@@ -51,7 +51,7 @@ Navigate to the Web UI as described in the install process. You should see a scr
 
   * The "mkt" rows are the best bids and offers on the exchange you are connected to.
 
-* Trades - Trades done by your exchange account. "side" is the side which your order was sent as.
+* Trades - Trades done by your exchange account. "side" is the side which your order was sent as. "val" is the total value of the trade, which is price * size +/- total exchange fee
 
 * Market Trades - Trades done by all participants in the market. "ms" is the side that was the make side (provided liquidity). The columns starting with "q" are your quotes at the time of the trade, the columns starting with "m" are the best bid and offer information at the time of the trade.
 
