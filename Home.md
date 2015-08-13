@@ -28,7 +28,7 @@ The code is organized into 3 layers.
 
 2) Adapter layer - The engine layer should have no idea about the individual quirks of the exchanges. The engine layer uses the adapter layer to carry out its bidding. The adapter layer also has no idea that it is being used in a manner to make markets. In theory, the adapter layer code and the gateway layer code could be divorced from the Engine layer and we could build a technical analysis or latency arbitrage bot, instead. The adapter layer also contains all the state reported by the gateways.
 
-3) Gateway layer - Each exchange has a their own API for interacting with the exchange. All of that business is hidden behind 4 different interfaces: 
+3) Gateway layer - Each exchange has their own API for interacting with the exchange. All of that business is hidden behind 4 different interfaces: 
 
   * `IMarketDataGateway`: Handles order book updates and market trade updates.
   * `IOrderEntryGateway`: Send and cancel orders and handle updates to the orders.
