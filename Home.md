@@ -71,7 +71,7 @@ In the web UI, there are two rows of panels with cryptic looking names and edita
 
   * `Join` - Sets our quote to be at the best bid and the best offered price, If the BBO is narrower than `width`, set our bid quote at `FV - width / 2` and ask quote at `FV + width / 2`.
 
-  * `Top` - Same as `Join`, but if the the code can better the best bid or offer by a penny and not violate `width`, set that as the quote so we will then be at the top of the market.
+  * `Top` - Same as `Join`, but if the code can better the best bid or offer by a penny and not violate `width`, set that as the quote so we will then be at the top of the market.
 
   * `Mid` - Set our bid quote at `FV - width / 2` and ask quote at `FV + width / 2`
 
