@@ -79,6 +79,8 @@ In the web UI, there are two rows of panels with cryptic looking names and edita
 
   * `Inverse Top` - Same as `Inverse Join` but make our orders jump to the very top of the order book.
 
+  * `PingPong` - Same as `Top` but never violate the calculated `width` from the last sold or bought `size`.
+
 * `fv` - Sets the fair value calculation mode
 
   * `BBO` - `FV = ([best bid price] + [best ask price])/2.0`
