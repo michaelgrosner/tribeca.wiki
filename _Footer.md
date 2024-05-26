@@ -1,1 +1,1 @@
- I am a [Ekonobi](https://ekonobi.com) Developer.
+ I am an [Ekonobi](https://ekonobi.com) Developer.
